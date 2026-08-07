@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Design Tokens (Deep Black & Slate Professional Theme) ────────────── */
+:root {
+  --color-navy: #090d16;
+  --color-navy-light: #1e3a8a;
+  --color-slate-blue: #2563eb;
+  --color-teal: #0d9488;
+  --color-emerald: #10b981;
+  --color-bg: #090d16;
+  --color-surface: #0f172a;
+  --color-surface-2: #1e293b;
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-border: #1e293b;
+  --transition-smooth: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --color-bg: #090d16;
+  --color-surface: #0f172a;
+  --color-surface-2: #1e293b;
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-border: #1e293b;
+}
+
+/* ─── Base Reset & Centering Standards ───────────────────────────────────────── */
+@layer base {
+  * {
+    border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    background-color: #090d16;
+    color: #f8fafc;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #090d16;
+    color: #f8fafc;
+    min-height: 100vh;
+  }
+
+  /* Custom Professional Dark Scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090d16;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(37, 99, 235, 0.4);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(13, 148, 136, 0.7);
+  }
+}
+
+/* ─── 3D & Premium Dark Components ────────────────────────────────────────────── */
+@layer components {
+  /* 3D Card Base (Deep Black/Slate Glass) */
+  .card-3d {
+    @apply bg-slate-900/90 backdrop-blur-2xl border border-slate-800 rounded-3xl shadow-2xl transition-all duration-300 text-white;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+  .card-3d:hover {
+    transform: translateY(-8px) rotateX(2deg) rotateY(-1deg);
+    @apply shadow-2xl shadow-blue-500/20 border-blue-500/40;
+  }
+
+  /* Glassmorphic Panel (Dark Slate) */
+  .card-glass {
+    @apply bg-slate-900/85 backdrop-blur-2xl border border-slate-800 rounded-3xl shadow-xl text-white;
+  }
+
+  /* 3D Floating Effect */
+  .card-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Centered Layout Wrapper */
+  .layout-centered {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col justify-center items-center w-full;
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────────── */
+  .btn-3d-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 via-blue-700 to-slate-950 hover:from-blue-500 hover:to-blue-600 shadow-lg shadow-blue-600/35 hover:shadow-blue-600/50 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+  .btn-3d-teal {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 shadow-lg shadow-teal-600/35 hover:shadow-teal-600/50 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+  .btn-3d-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 hover:text-white hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+
+  /* Text Gradients */
+  .text-gradient-navy {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-300 to-teal-300;
+  }
+  .text-gradient-teal {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-emerald-400;
+  }
+}
